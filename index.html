@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo de maquillaje</title>
+<style>
+:root{--bg:#fdf8f9;--fg:#2b1b23;--mut:#7d6a73;--card:#fff;--bd:#ecdde2;--ac:#b3245f;--acfg:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1217;--fg:#f6e9ee;--mut:#b49aa6;--card:#271a21;--bd:#3d2a33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1217;--fg:#f6e9ee;--mut:#b49aa6;--card:#271a21;--bd:#3d2a33;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Didot,"Bodoni MT","Playfair Display",Georgia,serif;font-weight:500;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0}
+.logo{font-family:Didot,"Bodoni MT",Georgia,serif;font-size:22px}
+.btn{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:8px 16px}
+.btn.p{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+.btn.d{color:#c0392b}
+.hero{padding:28px 0 22px}
+.hero h1{font-size:clamp(40px,9vw,84px);line-height:1;letter-spacing:-.02em}
+.hero p{color:var(--mut);max-width:46ch;margin:12px 0 22px}
+.bars{display:flex;gap:6px;height:84px;align-items:flex-end}
+.bars i{flex:1;border-radius:26px 26px 4px 4px;min-width:8px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 14px}
+.tools input{flex:1;min-width:160px;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:9px 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{white-space:nowrap;border:1px solid var(--bd);background:transparent;border-radius:999px;padding:6px 14px}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin:18px 0 60px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1/.8;display:grid;place-items:center;background-size:cover;background-position:center}
+.ph b{width:58px;height:58px;border-radius:50%;box-shadow:inset 0 -6px 12px rgba(0,0,0,.18)}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cb small{color:var(--mut)}
+.cb h3{font-size:19px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.price{font-weight:600}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;justify-content:flex-end;z-index:20}
+.pan{background:var(--bg);width:min(440px,100%);height:100%;overflow:auto;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:12px}
+.mid{justify-content:center;align-items:center}.mid .pan{height:auto;max-height:90%;border-radius:16px;width:min(460px,92%)}
+.line{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--bd);padding:8px 0}
+.line .sw{width:34px;height:34px;border-radius:50%;flex:none;background-size:cover}
+.line div{flex:1;min-width:0}
+.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--bd);background:var(--card)}
+label{display:block;font-size:14px;color:var(--mut);margin-top:6px}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:8px 10px}
+.f input[type=color]{padding:2px;height:38px}
+.tabs{display:flex;gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:9px 18px;border-radius:999px;z-index:40}
+.by{display:block;color:var(--mut);margin:-10px 0 18px}
+.team{border-top:1px solid var(--bd);padding:26px 0 40px;text-align:center}
+.team h2{font-size:24px;margin-bottom:6px}
+.team p{color:var(--mut);margin:0}
+header{flex-wrap:wrap}header div{align-items:center;flex-wrap:wrap}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.sec{padding:34px 0;border-top:1px solid var(--bd)}
+.sec h2{font-size:28px;margin-bottom:10px}
+.sec p{color:var(--mut);max-width:62ch;margin:0 0 8px}
+.info,.mem{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;text-align:left}
+.info div,.mem div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+.info small{display:block;color:var(--mut)}
+.mem b{display:block}.mem span{color:var(--mut);font-size:14px}
+.stk{font-size:13px;color:var(--mut)}.stk.lo{color:#c0392b}
+.nav{display:flex;gap:16px;flex-wrap:wrap}.nav a{color:var(--mut);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span class="logo" id="logo"></span><div style="display:flex;gap:8px"><span class="stk" id="mode">Modo usuario</span><button class="btn" id="bAdm">Administrar</button><button class="btn" id="bOut" hidden>Salir</button><button class="btn p" id="bCart"></button></div></header>
+<nav class="nav"><a href="#catalogo">Productos</a><a href="#historia">Quiénes somos</a><a href="#info">Información</a><a href="#contacto">Contacto</a><a href="#equipo">Equipo</a></nav>
+<section class="hero"><h1 id="hn"></h1><p id="ht"></p><small class="by" id="by"></small><div class="bars" id="bars" aria-hidden="true"></div></section>
+<div class="tools" id="catalogo"><input id="q" type="search" placeholder="Buscar producto" aria-label="Buscar producto"></div>
+<div class="chips" id="chips"></div>
+<main class="grid" id="grid"></main>
+<section class="sec" id="historia"><h2>Quiénes somos</h2><p id="ab"></p></section>
+<section class="sec" id="info"><h2>Información del negocio</h2><div class="info" id="inf"></div></section>
+<section class="sec" id="contacto"><h2>Contacto</h2><p>¿Dudas o pedidos? Escríbenos y te respondemos pronto.</p><div class="f"><div class="two"><input id="cnm" placeholder="Tu nombre" aria-label="Tu nombre"><input id="cem" placeholder="Tu correo o teléfono" aria-label="Tu correo o teléfono"></div><textarea id="cms" rows="3" placeholder="Tu mensaje" aria-label="Tu mensaje" style="margin-top:10px"></textarea></div><button class="btn p" id="csd" style="margin-top:10px">Enviar mensaje</button></section>
+<footer class="team sec" id="equipo"><h2>Nuestro equipo</h2><p style="margin:0 auto 14px">Estudiantes que realizaron este proyecto y lo que hizo cada quien</p><div class="mem" id="mem"></div></footer>
+</div>
+<div id="layer"></div>
+<script>
+const KEY="catalogo-maquillaje-v1";
+const DEF={s:{name:"Rosé Atelier",tag:"Maquillaje para cada día, elegido con cuidado.",ac:"#b3245f",cur:"$",wa:"",pin:"1234",about:"Somos una tienda de maquillaje que nació del gusto por resaltar la belleza natural de cada persona. Seleccionamos productos de buena calidad, con tonos para todo tipo de piel, a precios accesibles. Edita esta historia desde Administrar, en Ajustes.",addr:"Dirección de tu negocio (edítala en Ajustes)",phone:"Teléfono (edítalo en Ajustes)",email:"correo@tutienda.com",hours:"Lunes a sábado, 9:00 a. m. a 6:00 p. m.",members:[{n:"Amira Ventura",r:"Diseño visual y colores de la página"},{n:"Claudia Michelle",r:"Catálogo de productos, precios y existencias"},{n:"Isabela Payamps",r:"Historia, información del negocio y contacto"},{n:"Amelia Lara",r:"Carrito de compras y panel de administración"}]},
+cats:["Labios","Rostro","Ojos","Mejillas","Uñas"],
+p:[
+{id:1,n:"Labial mate Cereza",c:"Labios",pr:18,col:"#a3162f",d:"Color intenso de larga duración."},
+{id:2,n:"Gloss Cristal",c:"Labios",pr:12,col:"#e9908f",d:"Brillo suave que no pega."},
+{id:3,n:"Base fluida Natural",c:"Rostro",pr:28,col:"#d9a77f",d:"Cobertura media, acabado satinado."},
+{id:4,n:"Corrector Luz",c:"Rostro",pr:16,col:"#ecc7a2",d:"Ilumina ojeras sin marcar líneas."},
+{id:5,n:"Paleta Atardecer",c:"Ojos",pr:34,col:"#c1693c",d:"Doce sombras cálidas, mate y satinadas."},
+{id:6,n:"Máscara Volumen",c:"Ojos",pr:15,col:"#2a1d22",d:"Pestañas definidas y sin grumos."},
+{id:7,n:"Rubor Peonía",c:"Mejillas",pr:19,col:"#e47a8f",d:"Polvo sedoso, fácil de difuminar."},
+{id:8,n:"Iluminador Perla",c:"Mejillas",pr:21,col:"#f2d9c4",d:"Brillo fino para pómulos."},
+{id:9,n:"Esmalte Vino",c:"Uñas",pr:9,col:"#6a1530",d:"Secado rápido, acabado gel."},
+{id:10,n:"Esmalte Nude",c:"Uñas",pr:9,col:"#d8b4a0",d:"Neutro elegante para toda ocasión."}],
+nid:11};
+let S=load(),cart={},cat="Todos",qry="",admin=false;
+function norm(r){r.s=Object.assign({},DEF.s,r.s);if(!Array.isArray(r.s.members))r.s.members=DEF.s.members;r.p.forEach((p,i)=>{if(p.st==null)p.st=[12,25,8,14,6,20,10,5,30,0][i%10]});return r}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return norm(JSON.parse(r))}catch(e){}return norm(JSON.parse(JSON.stringify(DEF)))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const money=n=>S.s.cur+(Math.round(n*100)/100).toFixed(2);
+function fg(h){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return(r*299+g*587+b*114)/1000>150?"#1a1a1a":"#fff"}
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
+function theme(){const r=document.documentElement.style;r.setProperty("--ac",S.s.ac);r.setProperty("--acfg",fg(S.s.ac));document.title=S.s.name;
+const s=S.s;$("ab").textContent=s.about;$("by").textContent="Proyecto de "+s.members.map(m=>m.n).join(", ");
+$("inf").innerHTML=[["Dirección",s.addr],["Teléfono",s.phone],["Correo",s.email],["Horario",s.hours]].map(([a,b])=>`<div><small>${a}</small>${esc(b)}</div>`).join("");
+$("mem").innerHTML=s.members.map(m=>`<div><b>${esc(m.n)}</b><span>${esc(m.r)}</span></div>`).join("");
+$("logo").textContent=S.s.name;$("hn").textContent=S.s.name;$("ht").textContent=S.s.tag}
+function art(p){return p.img?`style="background-image:url(${p.img})"`:`style="background:${esc(p.col)}22"`}
+function render(){
+theme();
+$("bars").innerHTML=S.p.slice(0,14).map(p=>`<i style="background:${esc(p.col)};height:${50+(p.id*37%50)}%"></i>`).join("");
+$("chips").innerHTML=["Todos",...S.cats].map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+const l=S.p.filter(p=>(cat==="Todos"||p.c===cat)&&p.n.toLowerCase().includes(qry.toLowerCase()));
+$("grid").innerHTML=l.length?l.map(p=>`<article class="card"><div class="ph" ${p.img?art(p):art(p)}>${p.img?"":`<b style="background:${esc(p.col)}"></b>`}</div><div class="cb"><small>${esc(p.c)}</small><h3>${esc(p.n)}</h3><small>${esc(p.d)}</small><small class="stk ${p.st<=5?"lo":""}">${p.st>0?"Disponibles: "+p.st:"Agotado"}</small><div class="row"><span class="price">${money(p.pr)}</span><button class="btn p" data-a="${p.id}" ${p.st>0?"":"disabled"}>${p.st>0?"Agregar":"Agotado"}</button></div></div></article>`).join(""):`<p class="empty">No hay productos con ese filtro. Prueba otra categoría o búsqueda.</p>`;
+const n=Object.values(cart).reduce((a,b)=>a+b,0);$("bCart").textContent=`Carrito (${n})`;
+$("bAdm").textContent=admin?"Panel de administración":"Modo administrador";$("bOut").hidden=!admin;$("mode").textContent=admin?"Modo administrador":"Modo usuario";
+}
+$("chips").onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;render()}};
+$("q").oninput=e=>{qry=e.target.value;render()};
+$("grid").onclick=e=>{const a=e.target.dataset.a;if(a){const p=S.p.find(x=>x.id==a);if((cart[a]||0)>=p.st){toast("No hay más unidades disponibles");return}cart[a]=(cart[a]||0)+1;render();toast("Agregado al carrito")}};
+function modal(html,mid){const L=$("layer");L.innerHTML=`<div class="ov ${mid?"mid":""}" id="ov"><div class="pan" role="dialog">${html}</div></div>`;$("ov").onclick=e=>{if(e.target.id==="ov")closeM()}}
+function closeM(){$("layer").innerHTML=""}
+function total(){return Object.entries(cart).reduce((a,[id,q])=>{const p=S.p.find(x=>x.id==id);return a+(p?p.pr*q:0)},0)}
+$("bCart").onclick=cartView;
+function cartView(){
+const it=Object.entries(cart).map(([id,q])=>({p:S.p.find(x=>x.id==id),q})).filter(x=>x.p);
+modal(`<div class="row"><h2>Tu carrito</h2><button class="btn" id="x">Cerrar</button></div>`+
+(it.length?it.map(({p,q})=>`<div class="line"><span class="sw" style="background:${esc(p.col)}"></span><div><b>${esc(p.n)}</b><br><small>${money(p.pr)}</small></div><span class="q"><button data-m="${p.id}" aria-label="Quitar uno">−</button> ${q} <button data-pl="${p.id}" aria-label="Agregar uno">+</button></span></div>`).join("")+
+`<div class="row"><b>Total</b><b>${money(total())}</b></div><div class="f"><label>Tu nombre</label><input id="cn"><label>Notas (tono, entrega)</label><input id="cx"></div><button class="btn p" id="co">Enviar pedido</button>`:`<p class="empty">Tu carrito está vacío. Agrega un producto del catálogo.</p>`));
+$("x").onclick=closeM;
+document.querySelector(".pan").onclick=e=>{const m=e.target.dataset.m,pl=e.target.dataset.pl;if(m){cart[m]--;if(cart[m]<1)delete cart[m];cartView();render()}if(pl){const p=S.p.find(x=>x.id==pl);if(cart[pl]>=p.st){toast("No hay más unidades disponibles");return}cart[pl]++;cartView();render()}};
+if($("co"))$("co").onclick=()=>{
+let t=`Pedido ${S.s.name}%0A`+it.map(({p,q})=>`${q} x ${p.n} = ${money(p.pr*q)}`).join("%0A")+`%0ATotal: ${money(total())}`;
+const nm=$("cn").value.trim(),nt=$("cx").value.trim();if(nm)t+=`%0ACliente: ${nm}`;if(nt)t+=`%0ANotas: ${nt}`;
+const plain=decodeURIComponent(t.replace(/%0A/g,"\n"));
+const w=S.s.wa.replace(/\D/g,"");it.forEach(({p,q})=>{p.st=Math.max(0,p.st-q)});cart={};save();render();
+modal(`<h2>Pedido listo</h2><p>${w?"Envíalo por WhatsApp para confirmar tu compra.":"Copia este resumen y envíalo a la tienda. Puedes agregar un WhatsApp en Administrar."}</p><textarea rows="8" readonly style="width:100%;border:1px solid var(--bd);border-radius:10px;padding:8px;background:var(--card)">${esc(plain)}</textarea>${w?`<a class="btn p" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${t}">Abrir WhatsApp</a>`:""}<button class="btn" id="cl">Cerrar</button>`,true);
+$("cl").onclick=()=>{cart={};closeM();render()}}}
+$("bAdm").onclick=()=>{if(admin){adminView("prod");return}
+modal(`<h2>Acceso de administración</h2><div class="f"><label>PIN</label><input id="pin" type="password" inputmode="numeric" autofocus></div><p id="er" style="color:#c0392b;margin:0"></p><div class="two"><button class="btn" id="x">Cancelar</button><button class="btn p" id="ok">Entrar</button></div><small style="color:var(--mut)">PIN inicial: 1234. Cámbialo en Ajustes.</small>`,true);
+$("x").onclick=closeM;
+const go=()=>{if($("pin").value===S.s.pin){admin=true;closeM();render();adminView("prod")}else $("er").textContent="PIN incorrecto. Inténtalo de nuevo."};
+$("ok").onclick=go;$("pin").onkeydown=e=>{if(e.key==="Enter")go()}};
+let edit=null;
+function adminView(tab){
+let h=`<div class="row"><h2>Administrar</h2><button class="btn" id="x">Cerrar</button></div><div class="tabs"><button class="chip ${tab==="prod"?"on":""}" data-t="prod">Productos</button><button class="chip ${tab==="cat"?"on":""}" data-t="cat">Categorías</button><button class="chip ${tab==="set"?"on":""}" data-t="set">Ajustes</button></div>`;
+if(tab==="prod"){
+const p=edit||{n:"",c:S.cats[0],pr:"",col:"#b3245f",d:""};
+h+=`<div class="f"><h3>${edit?"Editar producto":"Nuevo producto"}</h3><label>Nombre</label><input id="pn" value="${esc(p.n)}"><div class="two"><div><label>Categoría</label><select id="pc">${S.cats.map(c=>`<option ${c===p.c?"selected":""}>${esc(c)}</option>`).join("")}</select></div><div><label>Precio</label><input id="pp" type="number" step="0.01" min="0" value="${esc(p.pr)}"></div></div><div class="two"><div><label>Cantidad disponible</label><input id="ps" type="number" min="0" step="1" value="${esc(p.st!=null?p.st:"")}"></div><div></div></div><div class="two"><div><label>Color</label><input id="pl" type="color" value="${esc(p.col)}"></div><div><label>Foto (opcional)</label><input id="pi" type="file" accept="image/*"></div></div><label>Descripción</label><textarea id="pd" rows="2">${esc(p.d)}</textarea></div><div class="two"><button class="btn p" id="sv">${edit?"Guardar cambios":"Agregar producto"}</button>${edit?`<button class="btn" id="cn">Cancelar</button>`:""}</div><h3>Catálogo (${S.p.length})</h3>`+
+S.p.map(x=>`<div class="line"><span class="sw" style="background:${x.img?`url(${x.img}) center/cover`:esc(x.col)}"></span><div><b>${esc(x.n)}</b><br><small>${esc(x.c)} · ${money(x.pr)} · ${x.st} en existencia</small></div><button class="btn" data-e="${x.id}">Editar</button><button class="btn d" data-d="${x.id}">Borrar</button></div>`).join("");
+}else if(tab==="cat"){
+h+=`<div class="f"><label>Nueva categoría</label><input id="nc"></div><button class="btn p" id="ac">Agregar categoría</button>`+S.cats.map(c=>`<div class="line"><div>${esc(c)} <small>(${S.p.filter(x=>x.c===c).length})</small></div><button class="btn d" data-dc="${esc(c)}">Borrar</button></div>`).join("");
+}else{
+const s=S.s;
+h+=`<div class="f"><label>Nombre de la tienda</label><input id="sn" value="${esc(s.name)}"><label>Frase de bienvenida</label><input id="st" value="${esc(s.tag)}"><div class="two"><div><label>Color principal</label><input id="sa" type="color" value="${esc(s.ac)}"></div><div><label>Moneda</label><input id="sc" value="${esc(s.cur)}" maxlength="5"></div></div><label>Quiénes somos (historia)</label><textarea id="sab" rows="4">${esc(s.about)}</textarea><label>Dirección</label><input id="sad" value="${esc(s.addr)}"><div class="two"><div><label>Teléfono</label><input id="sph" value="${esc(s.phone)}"></div><div><label>Correo</label><input id="sem" value="${esc(s.email)}"></div></div><label>Horario</label><input id="sho" value="${esc(s.hours)}"><label>Equipo (una línea por persona: Nombre | Tarea)</label><textarea id="stm" rows="5">${esc(s.members.map(m=>m.n+" | "+m.r).join("\n"))}</textarea><label>WhatsApp para recibir pedidos (con código de país)</label><input id="sw" inputmode="tel" value="${esc(s.wa)}"><label>PIN de administración</label><input id="sp" value="${esc(s.pin)}"></div><button class="btn p" id="ss">Guardar ajustes</button><button class="btn d" id="rs">Restaurar catálogo de ejemplo</button>`;
+}
+modal(h);$("x").onclick=closeM;
+const P=document.querySelector(".pan");
+P.onclick=e=>{const d=e.target.dataset;
+if(d.t){edit=null;adminView(d.t)}
+if(d.e){edit=S.p.find(x=>x.id==d.e);adminView("prod");P.scrollTop=0}
+if(d.d&&confirm("¿Borrar este producto?")){S.p=S.p.filter(x=>x.id!=d.d);delete cart[d.d];save();render();adminView("prod")}
+if(d.dc&&confirm("¿Borrar la categoría? Sus productos quedarán sin categoría visible.")){S.cats=S.cats.filter(c=>c!==d.dc);save();if(cat===d.dc)cat="Todos";render();adminView("cat")}};
+if(tab==="prod"){
+let img=edit&&edit.img||null;
+$("pi").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);img=c.toDataURL("image/jpeg",.78);toast("Foto cargada")};im.src=r.result};r.readAsDataURL(f)};
+$("sv").onclick=()=>{const n=$("pn").value.trim(),pr=parseFloat($("pp").value);if(!n||isNaN(pr)){toast("Escribe nombre y precio");return}
+const o={n,c:$("pc").value,pr,st:Math.max(0,parseInt($("ps").value)||0),col:$("pl").value,d:$("pd").value.trim()};if(img)o.img=img;
+if(edit){Object.assign(edit,o);if(!img)delete edit.img}else S.p.push({id:S.nid++,...o});
+edit=null;save();render();adminView("prod");toast("Catálogo actualizado")};
+if($("cn"))$("cn").onclick=()=>{edit=null;adminView("prod")};
+}else if(tab==="cat"){
+$("ac").onclick=()=>{const v=$("nc").value.trim();if(v&&!S.cats.includes(v)){S.cats.push(v);save();render();adminView("cat")}}
+}else{
+$("ss").onclick=()=>{S.s={name:$("sn").value.trim()||"Mi tienda",tag:$("st").value.trim(),ac:$("sa").value,cur:$("sc").value||"$",wa:$("sw").value.trim(),about:$("sab").value.trim(),addr:$("sad").value.trim(),phone:$("sph").value.trim(),email:$("sem").value.trim(),hours:$("sho").value.trim(),members:$("stm").value.split("\n").map(l=>l.split("|")).filter(a=>a[0].trim()).map(a=>({n:a[0].trim(),r:(a[1]||"").trim()})),pin:$("sp").value.trim()||"1234"};save();render();toast("Ajustes guardados")};
+$("rs").onclick=()=>{if(confirm("Se perderán tus cambios. ¿Restaurar?")){S=norm(JSON.parse(JSON.stringify(DEF)));cart={};save();render();adminView("set")}}}
+}
+$("bOut").onclick=()=>{admin=false;closeM();render()};
+$("csd").onclick=()=>{const n=$("cnm").value.trim(),c=$("cem").value.trim(),m=$("cms").value.trim();if(!n||!m){toast("Escribe tu nombre y tu mensaje");return}
+const t=encodeURIComponent(`Hola, soy ${n}${c?" ("+c+")":""}.\n${m}`),w=S.s.wa.replace(/\D/g,""),a=document.createElement("a");
+a.href=w?`https://wa.me/${w}?text=${t}`:`mailto:${S.s.email}?subject=${encodeURIComponent("Mensaje desde "+S.s.name)}&body=${t}`;a.target="_blank";a.rel="noopener";a.click();toast("Abriendo tu mensaje")};
+render();
+</script>
+</body>
+</html>
